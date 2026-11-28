@@ -1,0 +1,26 @@
+[project]
+name = "inferflow-ml-platform"
+version = "0.1.0"
+description = "Distributed ML Inference & MLOps Platform"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]>=0.165.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "inferflow"
+
+[tool.fastapi]
+entrypoint = "inferflow.main:app"
